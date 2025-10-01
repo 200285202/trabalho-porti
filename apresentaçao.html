@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Portfólio</title>
+
+<!-- Google Fonts: Poppins (geral) + Rubik (título descolado) -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&family=Rubik:wght@500;700&display=swap" rel="stylesheet">
+
+<style>
+    :root{
+        --glass-bg: rgba(255, 255, 255, 0);
+        --glass-bg-hover: rgba(255, 255, 255, 0);
+    }
+
+    *{box-sizing: border-box;}
+    html,body{
+        height:100%;
+        margin:0;
+        font-family:'Poppins',sans-serif;
+        background: linear-gradient(180deg,#071019 0%, #0b122000 100%);
+        color:#fff;
+        -webkit-font-smoothing:antialiased;
+        -moz-osx-font-smoothing:grayscale;
+    }
+
+    .section2 {
+        position: relative;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 40px 20px;
+        overflow: hidden;
+        text-align: center;
+        gap: 24px;
+    }
+
+    /* Vídeo em background (se quiser full background mantenha como está) */
+    .section2 video{
+        position: absolute;
+        inset: 0;
+        width:100%;
+        height:100%;
+        object-fit:cover;
+        z-index:0;
+        filter: brightness(0.45) saturate(0.95);
+    }
+
+    .content{
+        position: relative;
+        z-index:1;
+        margin-bottom: 20px;
+        animation: fadeInUp .6s ease both;
+    }
+
+    /* Título MAIOR, responsivo e com fonte "descolada" (Rubik) */
+    .content h2{
+        /* clamp(min, preferred, max) */
+        font-family: 'Rubik', sans-serif;
+        font-weight: 700;
+        font-size: clamp(2.8rem, 6.5vw, 5rem); /* responsivo: mínimo 2.8rem, ideal 6.5vw, máximo 5rem */
+        margin:0;
+        letter-spacing: -0.02em;
+        text-shadow: 0 6px 18px rgba(0,0,0,0.6);
+        line-height: 1;
+    }
+
+    .content p{
+        margin-top:14px;
+        max-width:640px;
+        font-size: clamp(1rem, 1.4vw, 1.2rem);
+        color: #e9eef5;
+    }
+
+    /* Caixa glass */
+    .box {
+        position: relative;
+        z-index: 1;
+        background: var(--glass-bg);
+        -webkit-backdrop-filter: blur(12px);
+        backdrop-filter: blur(12px);
+        border-radius: 22px;
+        padding: 42px 28px;
+        max-width: 1000px;
+        width: 100%;
+        color: #fff;
+        box-shadow: 0 12px 34px rgba(3,8,15,0.6);
+        margin-bottom: 40px;
+        border: 1px solid rgba(255,255,255,0.12);
+        transition: transform .28s ease, box-shadow .28s ease, background .28s ease;
+        overflow: hidden;
+        animation: fadeInUp .6s ease both;
+    }
+
+    .box:hover{
+        transform: translateY(-8px);
+        box-shadow: 0 22px 60px rgba(2,5,10,0.7);
+        background: var(--glass-bg-hover);
+    }
+
+    .box h2{
+        font-size: clamp(1.5rem, 2.6vw, 2.7rem);
+        margin: 0 0 18px 0;
+        text-shadow: 1px 1px 8px rgba(0,0,0,0.5);
+        font-family: 'Poppins', sans-serif;
+    }
+
+    .box p{
+        font-size: 1.05rem;
+        color:#f3f6fb;
+        line-height:1.7;
+        margin:0;
+    }
+
+    .box ul{ list-style:none; padding:0; margin:0; text-align:left; }
+    .box li{
+        margin-bottom:16px;
+        padding:18px;
+        border-left:5px solid rgba(255,255,255,0.15);
+        background: rgba(255,255,255,0.025);
+        border-radius:12px;
+        transition: transform .22s ease, box-shadow .22s ease;
+    }
+    .box li:hover{
+        transform: translateX(6px);
+        box-shadow: 0 8px 26px rgba(0,0,0,0.45);
+    }
+    .box li strong{ display:block; font-size:1.15rem; margin-bottom:6px; }
+    .box li span{ color:#dfe9f5; font-size:0.98rem; line-height:1.55; }
+
+    .gallery .grid{
+        display:grid;
+        grid-template-columns: repeat(3,1fr);
+        gap: 14px;
+        margin-top:14px;
+    }
+    .gallery .grid img{
+        width:100%;
+        height:220px;
+        object-fit:cover;
+        border-radius:16px;
+        transition: transform .28s ease, box-shadow .28s ease;
+        cursor:pointer;
+    }
+    .gallery .grid img:hover{
+        transform: scale(1.06);
+        box-shadow: 0 16px 34px rgba(0,0,0,0.55);
+    }
+
+    @media (max-width: 992px){
+        .gallery .grid{ grid-template-columns: repeat(2,1fr); }
+        .box{ padding: 36px 22px; }
+    }
+    @media (max-width: 600px){
+        .gallery .grid{ grid-template-columns: 1fr; }
+        .box{ padding: 28px 16px; border-radius:18px; margin-bottom:28px; }
+        .content{ margin-bottom: 18px; }
+        /* título fica grande mas responsivo pela clamp() */
+    }
+
+    @keyframes fadeInUp {
+        from{ opacity: 0; transform: translateY(10px); }
+        to{ opacity: 1; transform: translateY(0); }
+    }
+</style>
+</head>
+<body>
+
+<section class="section2">
+    <!-- vídeo como background (aparece atrás das caixas) -->
+    <video autoplay muted loop playsinline>
+        <source src="video3.mp4" type="video/mp4">
+    </video>
+
+    <div class="content">
+        <h2>Portifolio</h2>
+        <p>Explore os projetos mais recentes e veja meu trabalho de perto.</p>
+    </div>
+
+    <!-- resto das caixas (mantive igual ao seu exemplo) -->
+    <div class="box">
+        <h2>Sobre Mim</h2>
+        <p>Profissional proativa, criativa e com facilidade em aprender novas ferramentas. Experiência em atendimento ao cliente, criação de conteúdos visuais e desenvolvimento de projetos digitais. Organizada, comunicativa e focada em alcançar resultados com qualidade e eficiência.</p>
+    </div>
+
+    <div class="box education">
+        <h2>Educação & Certificados</h2>
+        <ul>
+            <li><strong>Técnico em Multimídia</strong><span> Produção e Design para Web<br>Criação e Produção de Animações<br> Produção e Design para Webgames</span></li>
+            <li><strong>Técnico em Publicidade</strong><span>Assistente de Atendimento e Planejamento Publicitário<br>Assistente de Criação e Produção Publicitária<br>Assistente de Mídia.</span></li>
+            <li><strong>Marketing com IA</strong><span>2025</span></li>
+        </ul>
+    </div>
+
+    <div class="box services">
+        <h2>Meus Serviços</h2>
+        <ul>
+            <li><strong>Técnico em Multimídia</strong><span>Desenvolvimento responsivo e otimizado.</span></li>
+            <li><strong>Design de Interfaces (UI/UX)</strong><span>Foco em usabilidade e estética.</span></li>
+            <li><strong>Identidade Visual & Branding</strong><span>Logos, cores e tipografia que comunicam.</span></li>
+            <li><strong>Marketing Digital</strong><span>Artes e campanhas para redes sociais.</span></li>
+        </ul>
+    </div>
+
+    <!-- Pacotes (atualizado) -->
+<div class="box packages">
+    <h2>✨ Pacotes Disponíveis ✨</h2>
+    <ul>
+        <li>
+            <strong>Pacote Completo</strong>
+            <span>Inclui logotipo, paleta de cores, tipografia e aplicações em materiais diversos.</span>
+            <div style="margin-top:8px; font-weight:700;">Preço: R$ 639,90</div>
+        </li>
+
+        <li>
+            <strong>Pacote Site — Vitrine Virtual</strong>
+            <span>Design de site (vitrine) de até 5 páginas + configuração de domínio.</span>
+            <div style="margin-top:8px; font-weight:700;">Preço: A partir de US$ 1.000,00</div>
+        </li>
+
+        <li>
+            <strong>Criação de Logotipo</strong>
+            <span>Desenvolvimento de logotipo profissional com variações (horizontal, vertical, símbolo).</span>
+            <div style="margin-top:8px; font-weight:700;">Preço: R$ 400,00</div>
+        </li>
+
+        <li>
+            <strong>Social Media</strong>
+            <span>Pacote de criação de artes e publicações para redes sociais (posts estáticos).</span>
+            <div style="margin-top:8px; font-weight:700;">Preço: R$ 1.200,00</div>
+        </li>
+    </ul>
+</div>
+
+
+    <div class="box gallery">
+        <h2>Meus projetos</h2>
+        <div class="grid">
+            <img src="pro1.png" alt="Projeto 1">
+            <img src="pro2.png" alt="Projeto 2">
+            <img src="pro3.jpeg" alt="Projeto 3">
+            <img src="pro4.png" alt="Projeto 4">
+            <img src="pro5.png" alt="Projeto 5">
+            <img src="pro6.png" alt="Projeto 6">
+            <img src="pro7.jpeg" alt="Projeto 7">
+            <img src="pro8.png" alt="Projeto 8">
+            <img src="pro9.jpeg" alt="Projeto 9">
+        </div>
+    </div>
+</section>
+
+</body>
+</html>
